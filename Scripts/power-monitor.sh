@@ -11,8 +11,8 @@ while true; do
         NOTIFY_TITLE="AC OFF"
         NOTIFY_BODY="󰚦 󰁹 \tNo power supply, using battery"
     else
-        TARGET_MODE="eco"
-        TARGET_FREQ="1000000"
+        TARGET_MODE="balanced"
+        TARGET_FREQ="2500000"
         #BRIGHTNESS="100%"
         NOTIFY_TITLE="AC ON"
         NOTIFY_BODY="󰚥 󰂅 \tPower supply connected"
@@ -29,6 +29,7 @@ while true; do
     # Only if MODE or FREQ changed
     if [ "$CURRENT_MODE" != "$TARGET_MODE" ] || [ "$CURRENT_FREQ" != "$TARGET_FREQ" ]; then
         if [ -n "$TARGET_FREQ" ]; then
+            
             ~/.config/waybar/scripts/power-plan-change.sh "$TARGET_MODE" "$TARGET_FREQ"
         else
             ~/.config/waybar/scripts/power-plan-change.sh "$TARGET_MODE"
